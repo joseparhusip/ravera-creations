@@ -1,0 +1,341 @@
+/* Universal Font & Box Sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+}
+
+/* --- Navbar Styles --- */
+.navbar {
+  background-color: #fff;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  width: 100%;
+  max-width: 1300px;
+  padding: 0 2rem;
+}
+
+.navbar-logo {
+  color: #333;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  text-align: center;
+}
+
+.nav-item {
+  height: 80px;
+}
+
+.nav-links {
+  color: #333;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 0 1.5rem;
+  height: 100%;
+  position: relative;
+  transition: color 0.3s ease-out;
+}
+
+.nav-links:hover {
+  color: #000;
+}
+
+.nav-links.active {
+  color: #000;
+}
+
+.nav-links::after {
+  content: '';
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background-color: #000;
+  transition: width 0.3s ease-out;
+}
+
+.nav-links:hover::after,
+.nav-links.active::after {
+  width: 70%;
+}
+
+.navbar-profile-icon {
+    /* We add a fixed width to prevent layout shift when the menu disappears */
+    width: 60px; 
+    text-align: right;
+}
+
+.navbar-profile-icon .nav-links-icon {
+  color: #333;
+  font-size: 1.8rem;
+  text-decoration: none;
+  transition: color 0.3s ease-out;
+}
+
+.navbar-profile-icon .nav-links-icon:hover {
+  color: #000;
+}
+
+/* Hamburger Menu Icon (hidden on desktop) */
+.menu-icon {
+  display: none;
+}
+
+
+/* --- Responsive Styles for Mobile & Tablet --- */
+@media screen and (max-width: 960px) {
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - 80px); /* Full height minus navbar */
+    position: absolute;
+    top: 80px;
+    left: -100%; /* Start off-screen */
+    opacity: 1;
+    transition: all 0.5s ease;
+    background-color: #fff; /* Give it a background */
+  }
+
+  .nav-menu.active {
+    left: 0; /* Slide in */
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .nav-item {
+    height: auto; /* Reset height */
+    width: 100%;
+  }
+
+  .nav-links {
+    text-align: center;
+    padding: 2rem;
+    width: 100%;
+    display: table;
+  }
+  
+  .nav-links.active {
+    background-color: #f4f4f4; 
+    color: #242424;
+  }
+  
+  .nav-links:hover {
+    background-color: #f4f4f4;
+  }
+  
+  .nav-links::after {
+    display: none; /* Remove underline effect on mobile */
+  }
+
+  /* Show Hamburger Icon */
+  .menu-icon {
+    display: block;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* Make sure the profile icon is still visible but pushed correctly */
+  .navbar-profile-icon {
+    position: absolute;
+    right: 6rem; /* Position it to the left of the hamburger menu */
+  }
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+  background-color: #111;
+  color: #f4f4f4;
+  padding: 5rem 2rem 2rem 2rem;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+  align-items: flex-start;
+}
+
+.footer-column {
+  margin: 1rem;
+  min-width: 280px;
+  flex: 1;
+}
+
+.footer-column h4 {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  display: inline-block;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #FFD700;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column li {
+  margin-bottom: 1rem;
+}
+
+.footer-column a, .footer-column p {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #fff;
+}
+
+.contact-info li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+}
+
+.contact-info i {
+  margin-right: 15px;
+  margin-top: 3px;
+  color: #FFD700;
+}
+
+/* === PERBAIKAN: Menghapus Latar Belakang Gold === */
+.footer-column .contact-info {
+  background: none; /* Menghapus background */
+  padding: 0; /* Menghapus padding */
+  border: none; /* Menghapus border */
+  border-radius: 0; /* Menghapus sudut melengkung */
+}
+
+
+.social-icons {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #fff;
+  background-color: #2a2a2a;
+  font-size: 1.2rem;
+  text-decoration: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #FFD700;
+  color: #111;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+  color: #777;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25D366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* --- Responsive Footer --- */
+@media screen and (max-width: 768px) {
+  .footer-container {
+    flex-direction: column; /* Stack columns vertically */
+    align-items: center; /* Center-align the content */
+    text-align: center; /* Center-align text within columns */
+  }
+
+  .footer-column {
+    min-width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  .footer-column h4::after {
+    left: 50%; /* Center the underline */
+    transform: translateX(-50%);
+  }
+
+  .contact-info li {
+      justify-content: center; /* Center contact items */
+      text-align: left; /* Keep text left-aligned for readability */
+  }
+
+  .social-icons {
+      justify-content: center; /* Center social icons */
+  }
+}

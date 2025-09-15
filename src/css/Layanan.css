@@ -1,0 +1,210 @@
+/* Layanan.css */
+
+/* Styling untuk seluruh container halaman layanan */
+.layanan-page-container {
+  width: 100%;
+  padding-top: 60px; /* Sedikit dikurangi untuk layar kecil */
+  background-color: #f8f9fa;
+  overflow-x: hidden; /* Mencegah scroll horizontal yang tidak diinginkan */
+}
+
+/* Header Halaman Layanan */
+.layanan-header {
+  text-align: center;
+  padding: 3rem 1.5rem; /* Disesuaikan agar tidak terlalu besar di mobile */
+}
+
+/* Tag kecil di atas judul */
+.layanan-tag {
+  display: inline-block;
+  background-color: #e9ecef;
+  color: #6c757d;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.85rem; /* Sedikit disesuaikan */
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.layanan-header h1 {
+  font-size: 2.2rem; /* Ukuran font di-adjust agar tidak terlalu dominan */
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+/* Grid untuk kartu layanan */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* minmax diubah agar lebih fleksibel */
+  gap: 1.5rem; /* Gap sedikit dikurangi */
+  padding: 2rem 5% 4rem 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Styling untuk setiap kartu layanan */
+.service-card {
+  background-color: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.75rem; /* Padding disesuaikan */
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  background-color: #c5a653;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-icon {
+  font-size: 2.5rem; /* Ukuran ikon disesuaikan */
+  margin-bottom: 1rem;
+  color: #c5a653;
+  transition: color 0.4s ease;
+}
+
+.service-card h3 {
+  font-size: 1.3rem; /* Ukuran judul kartu diubah */
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #333;
+  transition: color 0.4s ease;
+}
+
+.service-card p {
+  font-size: 0.95rem; /* Ukuran font deskripsi diubah */
+  line-height: 1.6;
+  color: #666;
+  transition: color 0.4s ease;
+}
+
+.service-card:hover .service-icon,
+.service-card:hover h3,
+.service-card:hover p {
+  color: #fff;
+}
+
+/* PERBAIKAN BAGIAN CALL TO ACTION */
+.cta-section {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+
+.cta-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+.cta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.cta-content {
+  max-width: 700px;
+  padding: 0 1.5rem; /* Padding disesuaikan agar teks tidak menempel di tepi layar */
+}
+
+.cta-content h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-content p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  background-color: #fff;
+  color: #333;
+  padding: 14px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  border: 2px solid #fff;
+}
+
+.cta-button:hover {
+  background-color: #c5a653;
+  color: #fff;
+  border-color: #c5a653;
+}
+
+/* Responsivitas untuk perangkat mobile */
+@media (max-width: 768px) {
+  .layanan-page-container {
+    padding-top: 70px; /* Kembalikan padding top agar tidak terlalu mepet header */
+  }
+
+  .layanan-header {
+    padding: 2.5rem 1rem; /* Padding disesuaikan untuk mobile */
+  }
+
+  .layanan-header h1 {
+    font-size: 1.8rem; /* Perkecil lagi untuk mobile */
+    line-height: 1.3;
+  }
+  
+  .services-grid {
+    /* Aturan grid-template-columns di atas dengan auto-fit sudah cukup, 
+       tidak perlu diubah lagi di sini. Akan otomatis menjadi 1 kolom. */
+    padding: 2rem 1rem; /* Pastikan padding samping cukup */
+  }
+
+  .service-card {
+    padding: 1.5rem; /* Sedikit kurangi padding di dalam kartu */
+  }
+
+  .cta-section {
+    height: auto; /* Biarkan tinggi menyesuaikan konten di mobile */
+    min-height: 450px; /* Beri tinggi minimal */
+    padding: 4rem 0;
+  }
+
+  .cta-content {
+    padding: 0 1.5rem;
+  }
+  
+  .cta-content h2 {
+    font-size: 1.7rem; /* Perkecil lagi untuk mobile */
+    line-height: 1.3;
+  }
+  
+  .cta-content p {
+    font-size: 0.95rem; /* Perkecil font deskripsi CTA */
+    margin-bottom: 2.5rem; /* Beri jarak lebih ke tombol */
+  }
+
+  .cta-button {
+    padding: 12px 28px;
+    font-size: 0.9rem;
+  }
+}

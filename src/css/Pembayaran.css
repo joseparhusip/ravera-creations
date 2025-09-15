@@ -1,0 +1,195 @@
+.pembayaran-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 40px 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.pembayaran-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+/* Keranjang Anda Section */
+.keranjang-section h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.package-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.package-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #c8a972;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+}
+
+.features-list li {
+  color: #6c757d;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.price-summary {
+  border-top: 1px solid #e9ecef;
+  padding-top: 20px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #6c757d;
+}
+
+.price-summary hr {
+  border: none;
+  border-top: 2px dashed #c8a972;
+  margin: 20px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.total-price {
+  color: #c8a972;
+  font-size: 1.3rem;
+}
+
+/* Detail Pembayaran Section */
+.detail-pembayaran-section h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.payment-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #fff;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #c8a972;
+  box-shadow: 0 0 0 2px rgba(200, 169, 114, 0.1);
+}
+
+.form-group input::placeholder {
+  color: #999;
+}
+
+.lanjutkan-pembayaran-btn {
+  width: 100%;
+  background-color: #c8a972;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.lanjutkan-pembayaran-btn:hover {
+  background-color: #b8985e;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .pembayaran-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .pembayaran-container {
+    padding: 20px 15px;
+  }
+  
+  .keranjang-section h2,
+  .detail-pembayaran-section h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .package-card,
+  .payment-form {
+    padding: 20px;
+  }
+  
+  .keranjang-section h2,
+  .detail-pembayaran-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  
+  .package-title {
+    font-size: 1.3rem;
+  }
+  
+  .total-row {
+    font-size: 1.1rem;
+  }
+  
+  .total-price {
+    font-size: 1.2rem;
+  }
+}

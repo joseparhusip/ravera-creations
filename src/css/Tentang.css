@@ -1,0 +1,350 @@
+/* Styling untuk Halaman Tentang (/src/css/Tentang.css) */
+
+:root {
+  --gold-color: #C5B358;
+}
+
+.tentang-page {
+  width: 100%;
+  padding-top: 80px; /* Jarak dari header */
+}
+
+/* --- Section 1: Hero --- */
+.tentang-hero {
+  background-color: #fdfdfd;
+  padding: 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.section-title-gold {
+  color: var(--gold-color);
+  font-size: 2.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.hero-content-container {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.hero-text {
+  flex: 1.5;
+}
+
+.hero-text h1 {
+  font-size: 3rem;
+  color: var(--gold-color);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  font-family: serif;
+  font-weight: 400;
+}
+
+.hero-text p {
+  color: #495057;
+  font-size: 1.4rem;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.hero-btn-tentang {
+  background-color: transparent;
+  border: 1px solid var(--gold-color);
+  color: var(--gold-color);
+  padding: 1.2rem 3rem;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.hero-btn-tentang:hover {
+  background-color: var(--gold-color);
+  color: #fff;
+}
+
+.hero-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Tetap 2x2 di desktop */
+  gap: 0.5rem;
+}
+
+.grid-item {
+  background-color: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  box-shadow: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-item:hover {
+  transform: translateY(-5px);
+  box-shadow: none;
+}
+
+.grid-item img {
+  width: 100%; /* Dibuat responsif */
+  max-width: 195px; /* Lebar maksimal di desktop */
+  height: auto;
+  margin-bottom: 0;
+}
+
+/* --- Section 2, 3, 4: Dark Sections --- */
+.dark-section {
+  padding: 6rem 2rem;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  color: #fff;
+  text-align: center;
+}
+
+.dark-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+}
+
+.section-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tag {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.section-content h2 {
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
+}
+
+.section-content h4 {
+  font-size: 1.2rem;
+}
+
+.profil-description {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto 2rem auto;
+}
+
+.social-icons-tentang {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 2.2rem;
+}
+
+.social-icons-tentang a {
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.social-icons-tentang a:hover {
+  color: var(--gold-color);
+}
+
+/* ===== STYLING BARU UNTUK PROFIL TIM ===== */
+.team-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch; /* Membuat kartu sama tinggi */
+  gap: 2.5rem;
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 1.5rem;
+  flex: 1;
+  max-width: 420px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card-img-container {
+  background-color: var(--gold-color);
+  border-radius: 15px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+}
+
+.team-photo {
+  width: 100%;
+  max-width: 280px; /* Memperbesar gambar */
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.team-card-info {
+  color: #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.team-card-info h3 {
+  font-size: 1.6rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.team-card-info .team-title {
+  font-size: 1rem;
+  color: #ddd;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.team-card-info .team-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ccc;
+  text-align: center;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* ===== STYLING VISI & MISI (DIPERBARUI) ===== */
+.visi-misi-container {
+  display: flex;
+  flex-direction: column; /* Diubah dari row/default ke column */
+  text-align: center;     /* Diubah dari left ke center */
+  gap: 3rem;              /* Tetap untuk memberi jarak antara Visi dan Misi */
+  margin-top: 3rem;
+  align-items: center;    /* Ditambahkan agar konten terpusat */
+}
+
+.visi, .misi {
+  flex: 1;
+  max-width: 800px; /* Ditambahkan untuk membatasi lebar teks */
+}
+
+.visi-misi-container h3 {
+  font-size: 2rem;
+  color: var(--gold-color);
+  margin-bottom: 1.5rem;
+  text-align: center; /* Diubah agar judul juga terpusat */
+}
+
+.visi-misi-container p, .misi li {
+  font-size: 1.2rem;
+}
+
+.misi ul {
+  list-style: none;
+  padding: 0;
+}
+
+.misi li {
+  margin-bottom: 1rem;
+  padding-left: 2.2rem;
+  position: relative;
+  line-height: 1.7;
+  text-align: left; /* Dibiarkan rata kiri agar checklist terlihat rapi */
+}
+
+.misi li::before {
+  content: '✓';
+  color: var(--gold-color);
+  font-size: 1.4rem;
+  position: absolute;
+  left: 0;
+  top: 2px;
+}
+
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablet (misalnya: iPad) */
+@media (max-width: 992px) {
+  .hero-content-container {
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .hero-text {
+    text-align: center;
+  }
+  .hero-grid {
+    /* Di layar tablet, grid tetap 2x2 */
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    max-width: 500px; /* Batasi lebar grid agar tidak terlalu besar */
+  }
+}
+
+/* Mobile (misalnya: iPhone, Android) */
+@media (max-width: 768px) {
+  .tentang-hero, .dark-section {
+    padding: 4rem 1.5rem; /* Kurangi padding di mobile */
+  }
+
+  .hero-text h1 {
+    font-size: 2.5rem;
+  }
+  
+  .hero-text p {
+    font-size: 1.2rem; /* Ukuran font lebih kecil */
+  }
+
+  /*
+   * KUNCI UTAMA: Bagian ini memastikan grid tetap 2x2 di mobile
+   * sesuai permintaan Anda.
+  */
+  .hero-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 1rem; /* Sedikit jarak antar ikon */
+  }
+
+  .grid-item img {
+    max-width: 150px; /* Ukuran ikon disesuaikan untuk mobile */
+  }
+
+  .section-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .profil-description, .visi-misi-container p, .misi li {
+    font-size: 1.1rem; /* Sedikit kecilkan font deskripsi */
+  }
+  
+  .team-container {
+    flex-direction: column; /* Tumpuk kartu tim secara vertikal */
+    align-items: center;
+  }
+}
