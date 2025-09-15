@@ -1,20 +1,26 @@
+/* Pembayaran.css */
+
 .pembayaran-container {
   min-height: 100vh;
   background-color: #f8f9fa;
-  padding: 40px 20px;
+  /* Menambahkan padding-top agar ada jarak dari header/navbar */
+  padding: 100px 20px 40px 20px; 
   font-family: 'Arial', sans-serif;
+  box-sizing: border-box; /* Memastikan padding tidak menambah ukuran total */
 }
 
 .pembayaran-content {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Layout 2 kolom untuk desktop */
+  grid-template-columns: 1fr 1fr; 
   gap: 60px;
 }
 
-/* Keranjang Anda Section */
-.keranjang-section h2 {
+/* --- Section Keranjang Anda --- */
+.keranjang-section h2,
+.detail-pembayaran-section h2 {
   font-size: 2rem;
   font-weight: 600;
   color: #333;
@@ -84,14 +90,7 @@
   font-size: 1.3rem;
 }
 
-/* Detail Pembayaran Section */
-.detail-pembayaran-section h2 {
-  font-size: 2rem;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 30px;
-}
-
+/* --- Section Detail Pembayaran --- */
 .payment-form {
   background: #fff;
   border-radius: 12px;
@@ -130,10 +129,6 @@
   box-shadow: 0 0 0 2px rgba(200, 169, 114, 0.1);
 }
 
-.form-group input::placeholder {
-  color: #999;
-}
-
 .lanjutkan-pembayaran-btn {
   width: 100%;
   background-color: #c8a972;
@@ -152,44 +147,61 @@
   background-color: #b8985e;
 }
 
-/* Responsive Design */
-@media (max-width: 968px) {
+/* --- Responsive Design --- */
+
+/* Tablet dan Perangkat Sedang (<= 992px) */
+@media (max-width: 992px) {
   .pembayaran-content {
+    /* Mengubah layout menjadi satu kolom */
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 50px; /* Mengurangi jarak antar elemen */
   }
-  
+
   .pembayaran-container {
-    padding: 20px 15px;
-  }
-  
-  .keranjang-section h2,
-  .detail-pembayaran-section h2 {
-    font-size: 1.7rem;
+    /* Mengurangi padding atas & samping untuk layar lebih kecil */
+    padding: 80px 15px 40px 15px;
   }
 }
 
+/* Mobile (<= 576px) */
 @media (max-width: 576px) {
-  .package-card,
-  .payment-form {
-    padding: 20px;
+  .pembayaran-container {
+    padding: 60px 15px 30px 15px; /* Padding lebih kecil lagi untuk HP */
   }
-  
+
   .keranjang-section h2,
   .detail-pembayaran-section h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem; /* Ukuran judul disesuaikan */
     margin-bottom: 20px;
+    text-align: center; /* Judul di tengah agar rapi */
   }
-  
+
+  .package-card,
+  .payment-form {
+    padding: 25px; /* Padding di dalam kartu disesuaikan */
+  }
+
   .package-title {
     font-size: 1.3rem;
   }
-  
+
+  .features-list li,
+  .price-row,
+  .form-group label,
+  .form-group input {
+    font-size: 0.9rem; /* Ukuran font konten dikecilkan */
+  }
+
   .total-row {
     font-size: 1.1rem;
   }
-  
+
   .total-price {
     font-size: 1.2rem;
+  }
+  
+  .lanjutkan-pembayaran-btn {
+    padding: 14px 20px;
+    font-size: 0.95rem;
   }
 }
